@@ -1,0 +1,66 @@
+[
+  {
+    "id": "doc-001",
+    "name": "Underwriting_Rules.docx",
+    "type": "DOCX",
+    "updated": "2025-05-10",
+    "size": "2.4 MB",
+    "category": "underwriting"
+  },
+  {
+    "id": "doc-002",
+    "name": "Claims_Policy_Manual.pdf",
+    "type": "PDF",
+    "updated": "2025-05-08",
+    "size": "5.1 MB",
+    "category": "claims"
+  },
+  {
+    "id": "doc-003",
+    "name": "Audit_Manual.pdf",
+    "type": "PDF",
+    "updated": "2025-04-22",
+    "size": "3.8 MB",
+    "category": "compliance"
+  },
+  {
+    "id": "doc-004",
+    "name": "NAIC_Regulatory_Guidelines.pdf",
+    "type": "PDF",
+    "updated": "2025-05-12",
+    "size": "1.9 MB",
+    "category": "regulatory"
+  },
+  {
+    "id": "doc-005",
+    "name": "Operations_SOP_Handbook.docx",
+    "type": "DOCX",
+    "updated": "2025-03-30",
+    "size": "4.2 MB",
+    "category": "operations"
+  },
+  {
+    "id": "doc-006",
+    "name": "Legal_Litigation_Protocol.pdf",
+    "type": "PDF",
+    "updated": "2025-05-01",
+    "size": "1.2 MB",
+    "category": "legal"
+  },
+  {
+    "id": "doc-007",
+    "name": "IRDAI_Health_Insurance_Guidelines.pdf",
+    "type": "PDF",
+    "updated": "2025-04-01",
+    "size": "2.1 MB",
+    "category": "regulatory"
+  },
+  {
+    "id": "doc-008",
+    "name": "Cancer_Critical_Illness_Rider.pdf",
+    "type": "PDF",
+    "updated": "2025-03-15",
+    "size": "1.4 MB",
+    "category": "health"
+  }
+]

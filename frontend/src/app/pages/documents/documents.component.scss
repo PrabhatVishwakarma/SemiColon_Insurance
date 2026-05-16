@@ -1,0 +1,231 @@
+@use '../../../styles/variables' as *;
+
+.page {
+  padding: 1.5rem 2rem;
+  background: $bg-white;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: $text-muted;
+    font-size: 0.9rem;
+  }
+}
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 0 0.75rem;
+  background: $bg-white;
+
+  input {
+    flex: 1;
+    border: none;
+    padding: 0.6rem 0;
+    outline: none;
+    font-size: 0.9rem;
+  }
+}
+
+select {
+  padding: 0.6rem 1rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  font-size: 0.9rem;
+  color: $text-primary;
+  background: $bg-white;
+  min-width: 120px;
+}
+
+.table-wrap {
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: $bg-app;
+    color: $text-secondary;
+    font-weight: 600;
+    font-size: 0.8rem;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid $border-light;
+    color: $text-primary;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: $bg-hover;
+  }
+}
+
+.name-cell {
+  font-weight: 500;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: $primary-light;
+  color: $primary;
+}
+
+.download-btn {
+  background: transparent;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+
+  &:hover {
+    background: $primary-light;
+    border-color: $primary;
+  }
+}
+
+.privacy-banner {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: $radius-lg;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+
+  strong {
+    color: #047857;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: #065f46;
+    line-height: 1.5;
+  }
+
+  code {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+  }
+}
+
+.upload-card {
+  background: $bg-app;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: $text-muted;
+  }
+}
+
+.upload-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+
+  select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid $border;
+    border-radius: $radius;
+    min-width: 140px;
+  }
+}
+
+.upload-btn {
+  display: inline-block;
+  padding: 0.55rem 1.25rem;
+  background: $primary;
+  color: white;
+  border-radius: $radius;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &:hover:not(.disabled) {
+    background: $primary-hover;
+  }
+}
+
+.delete-btn {
+  background: transparent;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+
+  &:hover {
+    background: #fef2f2;
+    border-color: $danger;
+  }
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.loading-text,
+.empty-text {
+  padding: 2rem;
+  text-align: center;
+  color: $text-muted;
+
+  &.error {
+    color: $danger;
+  }
+}

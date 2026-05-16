@@ -1,0 +1,111 @@
+@use '../../../styles/variables' as *;
+
+.page {
+  padding: 1.5rem 2rem;
+  background: $bg-white;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: $text-muted;
+    font-size: 0.9rem;
+  }
+}
+
+.intro {
+  margin: 0 0 0.75rem;
+  color: $text-secondary;
+  font-size: 0.9rem;
+}
+
+.value-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.value-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+}
+
+.card.muted p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: $text-secondary;
+}
+
+.card {
+  background: $bg-app;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: $text-secondary;
+    font-size: 0.9rem;
+  }
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    color: $text-secondary;
+    font-size: 0.9rem;
+  }
+}
+
+.check {
+  color: $success;
+  font-weight: 700;
+}
+
+.page-footer {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: $text-muted;
+}

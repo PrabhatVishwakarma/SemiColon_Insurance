@@ -1,0 +1,27 @@
+<div class="page">
+  <header class="page-header">
+    <h1>History</h1>
+    <p>View your recent conversations.</p>
+  </header>
+
+  @if (!sessions().length) {
+    <p class="empty">No conversations yet. Start chatting to build your history.</p>
+  } @else {
+    <ul class="history-list">
+      @for (session of sessions(); track session.id) {
+        <li class="history-item" (click)="openSession(session.id)" (keyup.enter)="openSession(session.id)" tabindex="0" role="button">
+          <div class="history-content">
+            <span class="history-title">{{ session.title }}</span>
+            <span class="history-date">{{ session.updatedAt | date: 'medium' }}</span>
+          </div>
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteSession(session.id, $event)"
+            aria-label="Delete conversation"
+          >🗑</button>
+        </li>
+      }
+    </ul>
+  }
+</div>

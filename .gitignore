@@ -1,0 +1,12 @@
+.env
+backend/uploads/
+backend/data/rag_index/
+backend/data/documents_manifest.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+dist/
+.angular/
+*.log

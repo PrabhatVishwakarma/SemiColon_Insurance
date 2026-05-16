@@ -1,0 +1,39 @@
+<div class="page">
+  <header class="page-header">
+    <h1>About SemiColon</h1>
+    <p class="subtitle">Regulatory &amp; Policy Knowledge Assistant</p>
+  </header>
+
+  <section class="card">
+    <h2>Problem statement</h2>
+    <p>{{ problem }}</p>
+  </section>
+
+  <section class="card">
+    <h2>Proposed solution</h2>
+    <p class="intro">An AI-powered assistant that:</p>
+    <ul class="feature-list">
+      @for (f of solutionFeatures; track f) {
+        <li><span class="check">✓</span> {{ f }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Business value</h2>
+    <div class="value-grid">
+      @for (v of businessValue; track v.title) {
+        <article class="value-item">
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="card muted">
+    <p><strong>Customer involvement:</strong> No direct customer involvement required during the initial implementation phase.</p>
+  </section>
+
+  <footer class="page-footer">Version 1.0.0 | © 2025 Semicolon</footer>
+</div>

@@ -1,0 +1,96 @@
+<div class="page">
+  <header class="page-header">
+    <h1>Company documents</h1>
+    <p>Upload confidential policies — AI answers only from your files (local RAG).</p>
+  </header>
+
+  <section class="privacy-banner">
+    <strong>Confidential &amp; local</strong>
+  <p>
+      Files stay on <em>your server</em> in <code>backend/uploads/</code>.
+      Search index is stored locally in <code>backend/data/rag_index/</code>.
+      Only retrieved text snippets are sent to your configured AI gateway for the final answer.
+    </p>
+  </section>
+
+  <section class="upload-card">
+    <h2>Upload document</h2>
+    <p>Supported: PDF, DOCX, TXT (max 25 MB)</p>
+    <div class="upload-row">
+      <select [(ngModel)]="uploadCategory" aria-label="Category">
+        @for (c of categoryOptions; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+      <label class="upload-btn" [class.disabled]="uploading()">
+        {{ uploading() ? 'Indexing…' : 'Choose file' }}
+        <input
+          type="file"
+          accept=".pdf,.docx,.doc,.txt"
+          (change)="onFileSelected($event)"
+          [disabled]="uploading()"
+          hidden
+        />
+      </label>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+        placeholder="Search documents..."
+        aria-label="Search documents"
+      />
+    </div>
+    <select [(ngModel)]="typeFilter" (change)="onFilterChange()" aria-label="Filter by type">
+      @for (t of typeOptions; track t) {
+        <option [value]="t">{{ t === 'ALL' ? 'All Types' : t }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    @if (loading()) {
+      <p class="loading-text">Loading documents…</p>
+    } @else if (errorMsg()) {
+      <p class="empty-text error">{{ errorMsg() }}</p>
+    } @else if (!documents().length) {
+      <p class="empty-text">No documents yet. Upload your company policies to enable RAG chat.</p>
+    } @else {
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Chunks</th>
+            <th>Updated</th>
+            <th>Size</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (doc of documents(); track doc.id) {
+            <tr>
+              <td class="name-cell">{{ doc.name }}</td>
+              <td><span class="type-badge">{{ doc.type }}</span></td>
+              <td>{{ doc.category }}</td>
+              <td>{{ doc.chunk_count ?? 0 }}</td>
+              <td>{{ doc.updated }}</td>
+              <td>{{ doc.size }}</td>
+              <td class="actions-cell">
+                <button type="button" class="delete-btn" (click)="deleteDoc(doc, $event)" title="Remove">
+                  🗑
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

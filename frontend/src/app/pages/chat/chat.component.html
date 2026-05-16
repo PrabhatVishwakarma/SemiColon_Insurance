@@ -1,0 +1,120 @@
+<div class="page chat-page">
+  <header class="page-header">
+    <div class="header-title">
+      <h1>{{ settings().assistantName }}</h1>
+      <span class="status-badge" [class.offline]="!online()">
+        <span class="status-dot"></span>
+        {{ online() ? 'Online' : 'Offline' }}
+      </span>
+    </div>
+    <button type="button" class="new-chat-btn" (click)="newChat()">+ New chat</button>
+  </header>
+
+  @if (backendError()) {
+    <div class="backend-banner" role="alert">
+      {{ backendError() }}
+      <button type="button" (click)="checkHealth()">Retry</button>
+    </div>
+  }
+
+  <div class="chat-body" #scrollArea>
+    @for (msg of messages(); track $index; let i = $index) {
+      <div class="message-row" [class.user-row]="msg.role === 'user'" [class.ai-row]="msg.role === 'assistant'">
+        @if (msg.role === 'assistant') {
+          <div class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7v1h1a2 2 0 110 4h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a2 2 0 110-4h1v-1a7 7 0 017-7h1V5.73A2 2 0 0112 2z"/>
+            </svg>
+          </div>
+        }
+
+        <div class="message-content">
+          <div class="bubble" [class.user-bubble]="msg.role === 'user'" [class.ai-bubble]="msg.role === 'assistant'">
+            @if (msg.role === 'assistant') {
+              <div class="bubble-html" [innerHTML]="msg.content | markdown"></div>
+              @if (msg.demoMode) {
+                <span class="demo-tag">Demo mode</span>
+              }
+            } @else {
+              <p>{{ msg.content }}</p>
+            }
+          </div>
+
+          @if (msg.role === 'assistant' && i > 0) {
+            <div class="message-actions">
+              <button
+                type="button"
+                class="action-btn"
+                [class.active]="msg.feedback === 'up'"
+                (click)="setFeedback(i, 'up')"
+                title="Helpful"
+              >👍</button>
+              <button
+                type="button"
+                class="action-btn"
+                [class.active]="msg.feedback === 'down'"
+                (click)="setFeedback(i, 'down')"
+                title="Not helpful"
+              >👎</button>
+              <button type="button" class="action-btn" (click)="copyMessage(msg.content)" title="Copy">📋</button>
+            </div>
+          }
+
+          @if (msg.conflicts?.length) {
+            <div class="alerts-panel">
+              @for (c of msg.conflicts; track c.message) {
+                <div class="alert-item">{{ c.message }}</div>
+              }
+            </div>
+          }
+
+          @if (msg.citations?.length) {
+            <div class="citations-panel">
+              <strong>Sources ({{ msg.citations?.length ?? 0 }})</strong>
+              @for (c of msg.citations; track c.id) {
+                <div class="cite-item">
+                  <span class="cite-id">[{{ c.id }}]</span>
+                  <span class="cite-title">{{ c.title }}</span>
+                  <span class="cite-path">{{ c.source_path }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (loading()) {
+      <div class="message-row ai-row">
+        <div class="bot-avatar" aria-hidden="true">🤖</div>
+        <div class="bubble ai-bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <footer class="chat-composer">
+    <div class="input-wrap">
+      <input
+        type="text"
+        [(ngModel)]="inputText"
+        (keydown)="onKeydown($event)"
+        placeholder="Type your question here..."
+        [disabled]="loading()"
+        aria-label="Message"
+      />
+      <button type="button" class="mic-btn" (click)="startVoiceInput()" title="Voice input" aria-label="Voice input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+          <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+        </svg>
+      </button>
+    </div>
+    <button type="button" class="send-btn" (click)="sendMessage()" [disabled]="loading() || !inputText.trim()" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+      </svg>
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,81 @@
+<div class="page">
+  <header class="page-header">
+    <h1>Settings</h1>
+  </header>
+
+  <section class="card highlight-card">
+    <h2>Customize your assistant</h2>
+    <p class="card-desc">
+      Define the assistant name and description. The description acts as the system prompt so chat
+      is tailored to your team's purpose only.
+    </p>
+
+    <div class="field">
+      <label for="assistantName">Assistant name</label>
+      <input
+        id="assistantName"
+        type="text"
+        [ngModel]="settings().assistantName"
+        (ngModelChange)="onNameChange($event)"
+        placeholder="e.g. Claims Policy Assistant"
+      />
+    </div>
+
+    <div class="field">
+      <label for="assistantDescription">Purpose / description (system prompt)</label>
+      <textarea
+        id="assistantDescription"
+        rows="10"
+        [ngModel]="settings().assistantDescription"
+        (ngModelChange)="onDescriptionChange($event)"
+        placeholder="Describe what this assistant should do, who it helps, and any rules..."
+      ></textarea>
+      <p class="hint">Example: "You only answer questions about workers compensation claims in California."</p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="secondary-btn" (click)="resetAssistant()">Reset to default</button>
+      <button type="button" class="primary-btn" (click)="saveAndPreview()">Save & apply</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>General</h2>
+    <div class="setting-row">
+      <label for="theme">Theme</label>
+      <select id="theme" [ngModel]="settings().theme" (ngModelChange)="onThemeChange($event)">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label for="responseLength">Response length</label>
+      <select
+        id="responseLength"
+        [ngModel]="settings().responseLength"
+        (ngModelChange)="onResponseLengthChange($event)"
+      >
+        <option value="short">Short</option>
+        <option value="medium">Medium</option>
+        <option value="long">Long</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Data &amp; Privacy</h2>
+    <div class="setting-row">
+      <div>
+        <span class="setting-label">Clear conversation history</span>
+        <p class="setting-desc">Remove all saved chat sessions from this device.</p>
+      </div>
+      <button type="button" class="danger-btn" (click)="clearHistory()">Clear</button>
+    </div>
+  </section>
+
+  <section class="card about-card">
+    <h2>About</h2>
+    <p>Version 1.0.0</p>
+    <p class="copyright">© 2025 Semicolon</p>
+  </section>
+</div>

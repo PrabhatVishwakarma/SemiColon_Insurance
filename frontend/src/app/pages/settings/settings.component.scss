@@ -1,0 +1,171 @@
+@use '../../../styles/variables' as *;
+
+.page {
+  padding: 1.5rem 2rem;
+  background: $bg-white;
+  min-height: 100vh;
+}
+
+.page-header h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card {
+  background: $bg-app;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.highlight-card {
+  border-color: rgba($primary, 0.35);
+  background: linear-gradient(180deg, $primary-light 0%, $bg-app 100%);
+}
+
+.card-desc {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.field {
+  margin-bottom: 1rem;
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+    color: $text-primary;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid $border;
+    border-radius: $radius;
+    font-size: 0.9rem;
+    background: $bg-white;
+    color: $text-primary;
+    resize: vertical;
+  }
+
+  textarea {
+    min-height: 160px;
+    line-height: 1.5;
+  }
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: $text-muted;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 0.55rem 1rem;
+  border-radius: $radius;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: $primary;
+  color: white;
+  border: none;
+
+  &:hover {
+    background: $primary-hover;
+  }
+}
+
+.secondary-btn {
+  background: $bg-white;
+  border: 1px solid $border;
+  color: $text-secondary;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  label,
+  .setting-label {
+    font-weight: 500;
+    color: $text-primary;
+    font-size: 0.9rem;
+  }
+
+  select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid $border;
+    border-radius: $radius;
+    font-size: 0.9rem;
+    min-width: 140px;
+    background: $bg-white;
+  }
+}
+
+.setting-desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: $text-muted;
+}
+
+.danger-btn {
+  padding: 0.5rem 1rem;
+  background: $danger;
+  color: white;
+  border: none;
+  border-radius: $radius;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+}
+
+.about-card p {
+  margin: 0.25rem 0;
+  color: $text-secondary;
+  font-size: 0.9rem;
+}
+
+.copyright {
+  color: $text-muted !important;
+  font-size: 0.8rem !important;
+}

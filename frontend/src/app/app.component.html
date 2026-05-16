@@ -1,0 +1,36 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">§</div>
+      <span class="brand-name">SemiColon</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="nav-item"
+          [attr.aria-label]="item.label"
+        >
+          <span class="nav-icon" [attr.data-icon]="item.icon"></span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <p class="sidebar-about">
+      Ask anything about insurance regulations, product guidelines, underwriting rules, and policies.
+    </p>
+  </aside>
+
+  <main class="main-content">
+    <div class="outlet-host">
+      <router-outlet />
+    </div>
+  </main>
+
+  @if (toast.message()) {
+    <div class="toast" role="status">{{ toast.message() }}</div>
+  }
+</div>

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "UW-2024-001",
+    "title": "Underwriting Guidelines – Personal Auto",
+    "category": "underwriting",
+    "version": "3.2",
+    "effective_date": "2024-01-15",
+    "content": "Applicants with more than two at-fault accidents in the past 36 months require senior underwriter review. Minimum liability limits of 100/300/100 apply in all states except where superseded by state minimum statutes.",
+    "source_path": "/policies/underwriting/uw-personal-auto-v3.2.pdf"
+  },
+  {
+    "id": "CLM-2024-014",
+    "title": "Claims Handling – First Notice of Loss",
+    "category": "claims",
+    "version": "2.1",
+    "effective_date": "2024-03-01",
+    "content": "FNOL must be recorded within 24 hours of report. Total loss vehicles require independent appraisal when ACV exceeds $15,000. Rental reimbursement is capped at 30 days unless extended by claims supervisor.",
+    "source_path": "/policies/claims/fnol-standard-v2.1.pdf"
+  },
+  {
+    "id": "REG-NAIC-2023",
+    "title": "NAIC Model Regulation – Claims Settlement Timelines",
+    "category": "regulatory",
+    "version": "1.0",
+    "effective_date": "2023-06-01",
+    "content": "Acknowledge claim within 15 calendar days. Pay or deny within 40 days of complete proof of loss unless extension is documented and communicated to the policyholder.",
+    "source_path": "/regulatory/naic/claims-settlement-timelines.pdf"
+  },
+  {
+    "id": "SOP-OPS-088",
+    "title": "SOP – Policy Endorsement Processing",
+    "category": "operations",
+    "version": "4.0",
+    "effective_date": "2023-11-20",
+    "content": "Endorsements affecting premium must be rated within 2 business days. Retroactive effective dates beyond 30 days require compliance sign-off.",
+    "source_path": "/sops/operations/endorsement-processing-v4.0.pdf"
+  },
+  {
+    "id": "UW-2023-009",
+    "title": "Underwriting Guidelines – Personal Auto (Superseded)",
+    "category": "underwriting",
+    "version": "3.1",
+    "effective_date": "2023-01-10",
+    "superseded_by": "UW-2024-001",
+    "content": "Applicants with more than one at-fault accident in the past 24 months require senior underwriter review. Minimum liability limits of 50/100/50 apply.",
+    "source_path": "/policies/underwriting/uw-personal-auto-v3.1.pdf"
+  },
+  {
+    "id": "LEGAL-2024-003",
+    "title": "Legal Hold & Litigation Protocol",
+    "category": "legal",
+    "version": "1.5",
+    "effective_date": "2024-02-01",
+    "content": "Upon receipt of litigation hold notice, preserve all claim files, emails, and call recordings. Do not destroy documents related to the matter. Notify Legal within 48 hours.",
+    "source_path": "/policies/legal/litigation-hold-v1.5.pdf"
+  },
+  {
+    "id": "HLTH-IRDAI-2024",
+    "title": "IRDAI Health Insurance Guidelines",
+    "category": "health",
+    "version": "2.0",
+    "effective_date": "2024-04-01",
+    "content": "IRDAI mandates a maximum initial waiting period of 30 days for health insurance except accidents. Pre-existing disease waiting period capped at 36 months. Cancer and specified disease waiting periods must be disclosed in policy wording; typical cancer waiting period is 24-48 months depending on product. Moratorium period of 8 years applies for pre-existing conditions after continuous coverage.",
+    "source_path": "/regulatory/irdai/health-insurance-guidelines-2024.pdf"
+  },
+  {
+    "id": "HLTH-CANCER-2024",
+    "title": "Critical Illness & Cancer Coverage Rider",
+    "category": "health",
+    "version": "1.2",
+    "effective_date": "2024-03-15",
+    "content": "Cancer coverage under critical illness rider begins after 90-day initial waiting period from policy inception. Specific cancer waiting period of 24 months applies for listed early-stage cancers. Sum insured restoration once per policy year for unrelated subsequent claims.",
+    "source_path": "/policies/health/cancer-critical-illness-rider-v1.2.pdf"
+  }
+]

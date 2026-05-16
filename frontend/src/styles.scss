@@ -1,0 +1,61 @@
+@use 'styles/variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: $font-sans;
+  background: $bg-app;
+  color: $text-primary;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.page-host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+}
+
+body.theme-dark {
+  background: #0f172a;
+  color: #f1f5f9;
+
+  .sidebar,
+  .chat-page,
+  .page {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+
+  .sidebar {
+    border-color: #334155;
+  }
+
+  .nav-item.active {
+    background: rgba(29, 111, 212, 0.25);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
